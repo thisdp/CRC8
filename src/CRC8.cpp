@@ -55,7 +55,6 @@ void CRC8::updateRaw(uint8_t* data, uint32_t len) {
 void CRC8::update(uint8_t data) {
     data = reflectIn ? reflect(data) : data;
     crc = (crc << 8) ^ crcTable[crc ^ data];
-    cout << (int)(crcTable[(crc >> 0) ^ data]) << endl;
 }
 
 void CRC8::update(uint8_t* data, uint32_t len) {
@@ -91,6 +90,17 @@ void CRC8::clear() {
 
 uint8_t CRC8::get() {
     return (reflectOut ? reflect(crc) : crc) ^ xorOut;
+}
+
+uint8_t CRC8::calculate(const uint8_t* data, uint32_t len) {
+    clear();
+    for (uint32_t i = 0; i < len; i++)
+        updateRaw(data[i]);
+    return get();
+}
+
+uint8_t CRC8::calculate(uint8_t* data, uint32_t len) {
+    return calculate((const uint8_t*)data, len);
 }
 
 void CRC8::genCRCTable() {

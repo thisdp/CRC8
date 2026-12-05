@@ -26,6 +26,9 @@ public:
     void update(uint8_t* data, uint32_t len);
     uint8_t get();
     void clear();
+    /* One-shot: reset, feed the whole buffer, return the result. */
+    uint8_t calculate(const uint8_t* data, uint32_t len);
+    uint8_t calculate(uint8_t* data, uint32_t len);
 private:
     uint8_t reflectTable[256];
     uint8_t reflect(uint8_t data);
